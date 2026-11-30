@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="ui-sans-serif, Segoe UI, Arial, sans-serif">
+  <!-- Illustration: machine service-date prediction dashboard (not a real screenshot) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1a18"/><stop offset="1" stop-color="#071110"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <text x="40" y="56" fill="#f4f1ea" font-size="20" font-weight="700">Maintenance planner</text>
+  <text x="40" y="80" fill="#7d918b" font-size="12" font-family="ui-monospace, Consolas, monospace">Dash · XGBoost · Random Forest</text>
+  <!-- gauge -->
+  <g transform="translate(180 290)">
+    <path d="M-120 0 A120 120 0 0 1 120 0" fill="none" stroke="#173430" stroke-width="22" stroke-linecap="round"/>
+    <path d="M-120 0 A120 120 0 0 1 84 -86" fill="none" stroke="url(#warm)" stroke-width="22" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="70" y2="-70" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/>
+    <circle r="10" fill="#f4f1ea"/>
+    <text x="0" y="50" text-anchor="middle" fill="#7d918b" font-size="13">wear index</text>
+  </g>
+  <!-- forest -->
+  <g transform="translate(60 380)" fill="none" stroke="#2ee6c5" stroke-width="1.6" opacity=".7">
+    <path d="M30 0v14M30 14 14 30M30 14l16 16"/><path d="M110 0v14M110 14 94 30M110 14l16 16"/><path d="M190 0v14M190 14 174 30M190 14l16 16"/><path d="M270 0v14M270 14 254 30M270 14l16 16"/>
+  </g>
+  <g transform="translate(60 380)" fill="#2ee6c5"><circle cx="30" cy="0" r="4"/><circle cx="110" cy="0" r="4"/><circle cx="190" cy="0" r="4"/><circle cx="270" cy="0" r="4"/><circle cx="14" cy="30" r="3"/><circle cx="46" cy="30" r="3"/><circle cx="94" cy="30" r="3"/><circle cx="126" cy="30" r="3"/><circle cx="174" cy="30" r="3"/><circle cx="206" cy="30" r="3"/><circle cx="254" cy="30" r="3"/><circle cx="286" cy="30" r="3"/></g>
+  <!-- schedule -->
+  <rect x="390" y="110" width="370" height="350" rx="16" fill="#11231f" stroke="#1f3b36"/>
+  <text x="410" y="142" fill="#7d918b" font-size="12">MACHINE</text><text x="600" y="142" fill="#7d918b" font-size="12">NEXT SERVICE</text>
+  <g font-size="13" font-family="ui-monospace, Consolas, monospace">
+    <rect x="404" y="158" width="342" height="52" rx="10" fill="#0d1c19"/><text x="420" y="189" fill="#d9e2de">CNC-07</text><rect x="600" y="174" width="120" height="20" rx="10" fill="#3a1d14"/><text x="612" y="188" fill="#ff6b4a" font-size="11">due soon</text>
+    <rect x="404" y="218" width="342" height="52" rx="10" fill="#0d1c19"/><text x="420" y="249" fill="#d9e2de">PRS-12</text><rect x="600" y="234" width="120" height="20" rx="10" fill="#3a2a12"/><text x="612" y="248" fill="#ffb547" font-size="11">this month</text>
+    <rect x="404" y="278" width="342" height="52" rx="10" fill="#0d1c19"/><text x="420" y="309" fill="#d9e2de">LTH-03</text><rect x="600" y="294" width="120" height="20" rx="10" fill="#123a2f"/><text x="612" y="308" fill="#2ee6c5" font-size="11">scheduled</text>
+    <rect x="404" y="338" width="342" height="52" rx="10" fill="#0d1c19"/><text x="420" y="369" fill="#d9e2de">WLD-21</text><rect x="600" y="354" width="120" height="20" rx="10" fill="#123a2f"/><text x="612" y="368" fill="#2ee6c5" font-size="11">scheduled</text>
+    <rect x="404" y="398" width="342" height="52" rx="10" fill="#0d1c19"/><text x="420" y="429" fill="#d9e2de">CNV-05</text><rect x="600" y="414" width="120" height="20" rx="10" fill="#3a2a12"/><text x="612" y="428" fill="#ffb547" font-size="11">this month</text>
+  </g>
+</svg>

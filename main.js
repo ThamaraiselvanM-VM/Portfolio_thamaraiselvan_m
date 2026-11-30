@@ -23,8 +23,11 @@
   const throughView = (el) => { const r = box(el).getBoundingClientRect(); return clamp((innerHeight - r.top) / (r.height + innerHeight)); };
 
   /* ---------------- canvas plumbing ---------------- */
-  const fit = (c) => {
-    const dpr = Math.min(devicePixelRatio || 1, isMobile() ? 1.5 : 2);
+  // canvases are soft and glowy, so they don't need full retina resolution — capping the pixel
+  // ratio is the single biggest saving (a 1.5× screen otherwise redraws 2.25× the pixels every frame)
+  let lowFx = false;
+  const fit = (c, cap = 1.25) => {
+    const dpr = Math.min(devicePixelRatio || 1, lowFx ? 1 : cap);
     const w = c.clientWidth; const h = c.clientHeight;
     if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -46,12 +49,23 @@
     scenes.push(s); return s;
   };
   let rafId = 0;
+  // adaptive quality: if frames stay slow (under ~40 fps) for a couple of seconds, switch to
+  // low-power mode — fewer particles, 1× canvases and no always-running CSS decorations
+  let emaDt = 16; let lastFrame = 0; let slowSince = 0;
+  const enableLowFx = () => {
+    if (lowFx) return;
+    lowFx = true; root.classList.add('low-fx');
+    P = P.filter((_, i) => i % 2 === 0);
+  };
   const frame = (t) => {
+    if (lastFrame) { const dt = t - lastFrame; if (dt < 250) emaDt += (dt - emaDt) * 0.05; }
+    lastFrame = t;
+    if (!lowFx && emaDt > 25) { if (!slowSince) slowSince = t; else if (t - slowSince > 2000) enableLowFx(); } else slowSince = 0;
     mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
     scenes.forEach((s) => { if (s.visible) s.draw(t, false); });
     rafId = requestAnimationFrame(frame);
   };
-  const startLoop = () => { if (!rafId && motionOn()) rafId = requestAnimationFrame(frame); };
+  const startLoop = () => { if (!rafId && motionOn()) { lastFrame = 0; rafId = requestAnimationFrame(frame); } };
   const stopLoop = () => { cancelAnimationFrame(rafId); rafId = 0; scenes.forEach((s) => s.draw(0, true)); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; } else startLoop(); });
 
@@ -60,7 +74,7 @@
   const contact = $('#contact');
   let P = [];
   const seed = () => {
-    const n = isMobile() ? 55 : 150;
+    const n = isMobile() ? 40 : 95;
     const pick = () => { const r = Math.random(); return r < 0.28 ? 'accent' : r < 0.5 ? 'violet' : r < 0.8 ? 'mint' : 'white'; };
     P = Array.from({ length: n }, () => ({
       x: Math.random(), y: Math.random(), z: 0.15 + Math.random() * 0.85, r: Math.random(), c: pick(),
@@ -70,7 +84,7 @@
   };
   seed();
   addScene(pc, (t, still) => {
-    const { ctx, w, h } = fit(pc);
+    const { ctx, w, h } = fit(pc, 1);
     ctx.clearRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'lighter';
     const r = contact.getBoundingClientRect();
@@ -101,7 +115,7 @@
      them from one shape to the next; moving the mouse tilts it and dragging spins it. */
   const morphC = $('.stack');
   const about = $('#about');
-  const PN = isMobile() ? 1300 : 2600;
+  const PN = isMobile() ? 750 : 1600;
   const rnd = (() => { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
   const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
   const sphereDir = () => { const u = rnd() * 2 - 1; const a = rnd() * Math.PI * 2; const r = Math.sqrt(1 - u * u); return [r * Math.cos(a), u, r * Math.sin(a)]; };
@@ -206,7 +220,8 @@
     const F = 3.2;
     const fade = clamp(prog * 2.6);
     ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < PN; i++) {
+    const stepN = lowFx ? 2 : 1;
+    for (let i = 0; i < PN; i += stepN) {
       const a = A[i]; const b = B[i]; const sd = SEED[i];
       let x = a[0] + (b[0] - a[0]) * ease + sd[0] * swirl;
       let y = a[1] + (b[1] - a[1]) * ease + sd[1] * swirl;
@@ -528,7 +543,7 @@
     const isWork = sec.classList.contains('ch--work');
 
     if (isHero) {
-      gsap.from('.hero__object', { scale: 0.7, opacity: 0, filter: 'blur(20px)', duration: 2, ease: 'power3.out' });
+      gsap.from('.hero__object', { scale: 0.7, opacity: 0, duration: 2, ease: 'power3.out' });
       gsap.from('.hero__spot', { opacity: 0, duration: 2.4, ease: 'power2.out' });
       gsap.from($$('.fade', sec), { y: 20, opacity: 0, duration: 1.2, stagger: 0.12, delay: 1.1, ease: 'power3.out' });
       gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: desktop ? '+=75%' : 'bottom top', scrub: true, pin: desktop } })
@@ -543,14 +558,14 @@
     // headline: line by line, slide up + blur to sharp; then body fades in
     gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 72%', toggleActions: 'play none none reverse' } })
       .from(kicker, { x: -24, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0)
-      .from(lines, { yPercent: 115, opacity: 0, filter: 'blur(14px)', duration: 1.15, ease: 'power4.out', stagger: 0.13 }, 0.05)
+      .from(lines, { yPercent: 115, opacity: 0, filter: 'blur(6px)', duration: 1.15, ease: 'power4.out', stagger: 0.13 }, 0.05)
       .from(fades, { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 }, 0.45);
 
     if (isWork) {
       const main = $('.stage3d__main', sec); const back = $('.stage3d__back', sec); const bokeh = $$('.bokeh', sec);
       // fly in from depth (out of focus) …
-      gsap.fromTo(main, { rotateY: -34, rotateX: 14, z: -320, filter: 'blur(12px)', opacity: 0.15 },
-        { rotateY: -12, rotateX: 5, z: 0, filter: 'blur(0px)', opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: sec, start: 'top bottom', end: desktop ? 'top top' : 'center center', scrub: 0.8 } });
+      gsap.fromTo(main, { rotateY: -34, rotateX: 14, z: -320, opacity: 0.15 },
+        { rotateY: -12, rotateX: 5, z: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: sec, start: 'top bottom', end: desktop ? 'top top' : 'center center', scrub: 0.8 } });
       gsap.fromTo(back, { xPercent: -30, yPercent: 20 }, { xPercent: 8, yPercent: -6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
       gsap.fromTo(bokeh, { y: 160 }, { y: -200, ease: 'none', stagger: 0.15, scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
       // the image is unveiled by a sliding mask while the picture inside settles from a zoom
@@ -560,7 +575,7 @@
         // … hold while pinned, then drift away and defocus as the next chapter arrives
         gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=65%', scrub: 0.8, pin: true } })
           .to(main, { rotateY: 6, rotateX: -2, ease: 'none', duration: 0.6 })
-          .to(main, { z: -260, rotateY: 22, filter: 'blur(10px)', opacity: 0.2, ease: 'power1.in', duration: 0.4 })
+          .to(main, { z: -260, rotateY: 22, opacity: 0.2, ease: 'power1.in', duration: 0.4 })
           .to($('.ch__text', sec), { y: -60, opacity: 0, ease: 'power1.in', duration: 0.4 }, '<');
       }
       return;

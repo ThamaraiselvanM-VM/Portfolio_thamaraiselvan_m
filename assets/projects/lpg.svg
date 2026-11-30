@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="ui-sans-serif, Segoe UI, Arial, sans-serif">
+  <!-- Illustration: LPG next-booking prediction (not a real screenshot) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1a18"/><stop offset="1" stop-color="#071110"/></linearGradient>
+    <linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#2ee6c5" stop-opacity=".25"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- cylinder -->
+  <g transform="translate(70 120)">
+    <rect x="30" y="0" width="40" height="24" rx="6" fill="#2a3f3a"/>
+    <rect x="0" y="22" width="100" height="220" rx="44" fill="url(#cyl)"/>
+    <rect x="0" y="96" width="100" height="10" fill="#1a0d05" opacity=".25"/>
+    <rect x="0" y="160" width="100" height="10" fill="#1a0d05" opacity=".25"/>
+    <text x="50" y="290" text-anchor="middle" fill="#7d918b" font-size="13">customer #2048</text>
+  </g>
+  <text x="240" y="72" fill="#f4f1ea" font-size="20" font-weight="700">Next booking prediction</text>
+  <text x="240" y="96" fill="#7d918b" font-size="13">days between bookings · historical</text>
+  <line x1="240" y1="400" x2="760" y2="400" stroke="#1f3b36" stroke-width="2"/>
+  <g fill="url(#bar)">
+    <rect x="260" y="250" width="44" height="150" rx="8"/><rect x="330" y="230" width="44" height="170" rx="8"/>
+    <rect x="400" y="262" width="44" height="138" rx="8"/><rect x="470" y="238" width="44" height="162" rx="8"/>
+    <rect x="540" y="246" width="44" height="154" rx="8"/>
+  </g>
+  <rect x="640" y="236" width="56" height="164" rx="10" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path d="M282 250 L352 230 L422 262 L492 238 L562 246 L668 236" fill="none" stroke="#f4f1ea" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle cx="668" cy="236" r="8" fill="#ffb547"/>
+  <rect x="586" y="150" width="174" height="62" rx="14" fill="#1d2a22" stroke="#ffb547" stroke-opacity=".6"/>
+  <text x="602" y="174" fill="#7d918b" font-size="12">predicted next booking</text>
+  <text x="602" y="198" fill="#ffd27a" font-size="17" font-weight="700" font-family="ui-monospace, Consolas, monospace">in ~ N days</text>
+  <g fill="#7d918b" font-size="11" font-family="ui-monospace, Consolas, monospace"><text x="268" y="422">b1</text><text x="338" y="422">b2</text><text x="408" y="422">b3</text><text x="478" y="422">b4</text><text x="548" y="422">b5</text><text x="650" y="422" fill="#ffb547">next</text></g>
+  <text x="240" y="462" fill="#2ee6c5" font-size="12" font-family="ui-monospace, Consolas, monospace">scikit-learn · REST API</text>
+</svg>

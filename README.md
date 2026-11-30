@@ -4,18 +4,26 @@ A cinematic, single-page scroll-story portfolio. As you scroll, the page plays l
 
 ## What's inside
 
+Every file the site needs sits at the top level, so nothing gets lost when uploading:
+
 ```
-index.html          markup & all content (chapters, overlays)
-styles.css          dark midnight-blue/cyan look, condensed type, layout, responsive + reduced-motion rules
-main.js             scroll story (GSAP/ScrollTrigger/Lenis), particle field, helix, skills network,
-                    chapter nav, menu, overlays
-assets/
-  favicon.svg
-  profile.svg       PLACEHOLDER portrait (no longer shown; see "Hero" below)
-  projects/         project images (.webp)
-resume.pdf          PLACEHOLDER resume (replace with the real one, same name)
-vercel.json
+index.html              markup & all content (chapters, overlays)
+styles.css              look, layout, responsive + reduced-motion rules
+main.js                 scroll story (GSAP/ScrollTrigger/Lenis), particles, AI particle morph, skill orbits, nav, overlays
+favicon.svg             browser-tab icon
+project-payments.webp   project images (7 files, all named project-*.webp)
+project-cabin.webp
+project-lpg.webp
+project-ships.webp
+project-pnl.webp
+project-service.webp
+project-erp.webp
+resume.pdf              PLACEHOLDER resume (replace with the real one, same name)
+vercel.json             clean URLs, security headers, image caching
 ```
+
+The old `assets/` folder is no longer used by the page; you can delete it and don't need to upload it.
+The `.claude/` folder is only for local previews; don't upload it.
 
 ## The story
 
@@ -34,12 +42,19 @@ Throughout: drifting particles and bokeh, film grain, a vignette, and a diagonal
 
 **Mobile.** On phones, text stacks above the visuals, the side dots are hidden, pinning is turned off and the particle count is reduced.
 
+## Performance
+
+The canvases render at a capped pixel ratio (1× for the full-screen particle layer, 1.25× for the rest), so high-DPI and scaled
+displays don't redraw 2–4× the pixels every frame. There are no page-wide blend modes and no scroll-scrubbed blur filters.
+If a device still can't keep up (frames slower than ~40 fps for two seconds), the site automatically switches to a
+**low-power mode**: half the particles, 1× canvases, and the always-running CSS decorations (image drift, sheens, grain) stop.
+
 ## Personalise
 
 1. **Hero object**: the spot-lit chip is the inline `<svg class="hero__object">` in `index.html`. To use a dramatically lit portrait instead, replace that SVG with `<img class="hero__object" src="assets/portrait.png" alt="">`. A transparent PNG on a dark background works best.
 2. **Resume**: replace `resume.pdf` in the root with your real file and keep the same name.
 3. **Content**: all text is in `index.html`. The skill orbits are the `GROUPS` list in `main.js`.
-4. **Project images**: all seven projects use your `.webp` images in `assets/projects/`. The older `.svg` illustrations there are no longer used and can be deleted. To swap an image, change the `src` on the `<img>` tags in that chapter or card and its `data-img` attribute.
+4. **Project images**: the seven `project-*.webp` files next to `index.html`. To swap one, replace the file and keep the same name.
 5. **Colours and fonts**: edit the CSS variables at the top of `styles.css` (`--bg0`, `--bg1`, `--accent`, `--violet`, `--mint`, `--blue`, `--f-head`, `--f-body`). The canvas visuals use the matching `RGB` values near the top of `main.js`.
 
 ## Run locally
@@ -52,27 +67,12 @@ python -m http.server 5173
 
 Then open http://localhost:5173.
 
-## Deploy to Vercel
+## Deploy to Vercel (via GitHub, no Node.js needed)
 
-**Option A: Vercel CLI** (needs Node.js, from https://nodejs.org)
+1. On **github.com**, create a new repository (Public), without a README.
+2. Click **"uploading an existing file"**. In File Explorer, open the `T_P` folder, press **Ctrl+A**, then **Ctrl+click** the `.claude` and `assets` folders to deselect them. Drag the selected files into the upload box.
+   Check that the list shows `index.html`, `styles.css`, `main.js`, `favicon.svg`, all seven `project-*.webp` images, `resume.pdf` and `vercel.json`, then click **Commit changes**.
+3. On **vercel.com**, sign in with GitHub, then choose **Add New → Project** and **Import** the repository. Set Framework Preset to **Other**, leave Build Command and Output Directory empty, and click **Deploy**.
+4. To update the site later, upload the changed files to the same repository (**Add file → Upload files**). Vercel redeploys automatically.
 
-```powershell
-npm i -g vercel
-```
-```powershell
-vercel
-```
-```powershell
-vercel --prod
-```
-
-Run these in this folder. When the CLI asks, accept the defaults: no framework, no build command, and output directory `.` (the root).
-
-**Option B: GitHub import** (no Node needed)
-
-1. Push this folder to a new GitHub repository.
-2. On https://vercel.com/new, import the repository.
-3. Framework preset: **Other**. Leave the build command empty. Output directory: root (`.`).
-4. Deploy. Every later push to `main` redeploys the site automatically.
-
-**Option C: drag and drop.** On the Vercel dashboard, choose *Add New → Project* and upload this folder.
+Quick check after deploying: open `https://<your-site>.vercel.app/project-payments.webp`. If it shows the image, every image will load.

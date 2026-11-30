@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="ui-sans-serif, Segoe UI, Arial, sans-serif">
+  <!-- Illustration: FinTech payment platform dashboard (not a real screenshot) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1a18"/><stop offset="1" stop-color="#071110"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="0" y="0" width="150" height="500" fill="#0f201d"/>
+  <rect x="24" y="26" width="30" height="30" rx="9" fill="url(#warm)"/>
+  <text x="64" y="47" fill="#f4f1ea" font-size="15" font-weight="700">PayCore</text>
+  <g fill="#7d918b" font-size="12"><text x="28" y="104">Overview</text><text x="28" y="136" fill="#ffb547">Payments</text><text x="28" y="168">Transactions</text><text x="28" y="200">Users</text><text x="28" y="232">Notifications</text></g>
+  <rect x="18" y="122" width="3" height="20" rx="1.5" fill="#ffb547"/>
+  <text x="180" y="52" fill="#f4f1ea" font-size="20" font-weight="700">Payments</text>
+  <g font-size="11" font-family="ui-monospace, Consolas, monospace"><rect x="610" y="34" width="78" height="26" rx="13" fill="#173430"/><text x="624" y="51" fill="#2ee6c5">Razorpay</text><rect x="696" y="34" width="80" height="26" rx="13" fill="#173430"/><text x="710" y="51" fill="#2ee6c5">Easebuzz</text></g>
+  <rect x="180" y="80" width="250" height="120" rx="16" fill="#11231f" stroke="#1f3b36"/>
+  <text x="200" y="110" fill="#7d918b" font-size="12">Real transactions supported</text>
+  <text x="200" y="168" fill="url(#warm)" font-size="52" font-weight="800">₹11 Cr+</text>
+  <rect x="446" y="80" width="330" height="120" rx="16" fill="#11231f" stroke="#1f3b36"/>
+  <path d="M462 178 L500 160 L540 166 L580 138 L620 146 L660 116 L700 122 L756 96 L756 190 L462 190Z" fill="url(#area)"/>
+  <path d="M462 178 L500 160 L540 166 L580 138 L620 146 L660 116 L700 122 L756 96" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="756" cy="96" r="5" fill="#ffd27a"/>
+  <text x="462" y="104" fill="#7d918b" font-size="12">Volume</text>
+  <rect x="180" y="218" width="596" height="252" rx="16" fill="#11231f" stroke="#1f3b36"/>
+  <g font-size="11" fill="#7d918b"><text x="200" y="248">TXN</text><text x="360" y="248">USER</text><text x="500" y="248">GATEWAY</text><text x="660" y="248">STATUS</text></g>
+  <g font-size="12" font-family="ui-monospace, Consolas, monospace" fill="#d9e2de">
+    <g><rect x="196" y="262" width="564" height="40" rx="10" fill="#0d1c19"/><text x="210" y="287">txn_8f21…</text><text x="360" y="287">user_1042</text><text x="500" y="287">razorpay</text><rect x="656" y="273" width="76" height="20" rx="10" fill="#123a2f"/><text x="668" y="287" fill="#2ee6c5" font-size="11">success</text></g>
+    <g><rect x="196" y="310" width="564" height="40" rx="10" fill="#0d1c19"/><text x="210" y="335">txn_8f22…</text><text x="360" y="335">user_0877</text><text x="500" y="335">easebuzz</text><rect x="656" y="321" width="76" height="20" rx="10" fill="#123a2f"/><text x="668" y="335" fill="#2ee6c5" font-size="11">success</text></g>
+    <g><rect x="196" y="358" width="564" height="40" rx="10" fill="#0d1c19"/><text x="210" y="383">txn_8f23…</text><text x="360" y="383">user_2210</text><text x="500" y="383">razorpay</text><rect x="656" y="369" width="76" height="20" rx="10" fill="#3a2a12"/><text x="666" y="383" fill="#ffb547" font-size="11">pending</text></g>
+    <g><rect x="196" y="406" width="564" height="40" rx="10" fill="#0d1c19"/><text x="210" y="431">txn_8f24…</text><text x="360" y="431">user_0315</text><text x="500" y="431">easebuzz</text><rect x="656" y="417" width="76" height="20" rx="10" fill="#123a2f"/><text x="668" y="431" fill="#2ee6c5" font-size="11">success</text></g>
+  </g>
+</svg>

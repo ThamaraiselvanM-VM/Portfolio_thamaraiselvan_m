@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="ui-sans-serif, Segoe UI, Arial, sans-serif">
+  <!-- Illustration: ERP modules (not a real screenshot) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1a18"/><stop offset="1" stop-color="#071110"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <text x="40" y="56" fill="#f4f1ea" font-size="20" font-weight="700">ERP suite</text>
+  <text x="40" y="80" fill="#7d918b" font-size="12" font-family="ui-monospace, Consolas, monospace">Node.js · MySQL · REST</text>
+  <!-- module tiles -->
+  <g>
+    <rect x="40" y="110" width="170" height="150" rx="18" fill="#11231f" stroke="#1f3b36"/>
+    <circle cx="80" cy="150" r="20" fill="url(#warm)"/><circle cx="80" cy="145" r="6" fill="#1a0d05"/><path d="M70 160a10 8 0 0 1 20 0" fill="#1a0d05"/>
+    <text x="60" y="210" fill="#f4f1ea" font-size="18" font-weight="700">HRM</text><text x="60" y="234" fill="#7d918b" font-size="12">people · payroll</text>
+    <rect x="225" y="110" width="170" height="150" rx="18" fill="#11231f" stroke="#1f3b36"/>
+    <circle cx="265" cy="150" r="20" fill="#2ee6c5"/><path d="M256 146h18v10h-10l-5 5v-5h-3Z" fill="#06201b"/>
+    <text x="245" y="210" fill="#f4f1ea" font-size="18" font-weight="700">CRM</text><text x="245" y="234" fill="#7d918b" font-size="12">leads · customers</text>
+    <rect x="410" y="110" width="170" height="150" rx="18" fill="#11231f" stroke="#1f3b36"/>
+    <circle cx="450" cy="150" r="20" fill="#ffb547"/><path d="M440 160v-12l10-6 10 6v12Z" fill="#1a0d05"/>
+    <text x="430" y="210" fill="#f4f1ea" font-size="18" font-weight="700">Warehouse</text><text x="430" y="234" fill="#7d918b" font-size="12">bins · transfers</text>
+    <rect x="595" y="110" width="170" height="150" rx="18" fill="#11231f" stroke="#1f3b36"/>
+    <circle cx="635" cy="150" r="20" fill="#ff6b4a"/><rect x="626" y="141" width="18" height="18" rx="3" fill="#1a0d05"/>
+    <text x="615" y="210" fill="#f4f1ea" font-size="18" font-weight="700">Inventory</text><text x="615" y="234" fill="#7d918b" font-size="12">stock · SKUs</text>
+  </g>
+  <!-- table -->
+  <rect x="40" y="280" width="725" height="190" rx="18" fill="#11231f" stroke="#1f3b36"/>
+  <g font-size="11" fill="#7d918b"><text x="64" y="312">ENDPOINT</text><text x="330" y="312">SERVICE</text><text x="520" y="312">DB</text><text x="660" y="312">STATUS</text></g>
+  <g font-size="12" font-family="ui-monospace, Consolas, monospace" fill="#d9e2de">
+    <text x="64" y="346">GET  /hrm/employees</text><text x="330" y="346">hrm</text><text x="520" y="346">mysql</text><text x="660" y="346" fill="#2ee6c5">200</text>
+    <text x="64" y="380">POST /crm/leads</text><text x="330" y="380">crm</text><text x="520" y="380">mysql</text><text x="660" y="380" fill="#2ee6c5">201</text>
+    <text x="64" y="414">GET  /warehouse/bins</text><text x="330" y="414">warehouse</text><text x="520" y="414">mysql</text><text x="660" y="414" fill="#2ee6c5">200</text>
+    <text x="64" y="448">PUT  /inventory/sku</text><text x="330" y="448">inventory</text><text x="520" y="448">mysql</text><text x="660" y="448" fill="#2ee6c5">200</text>
+  </g>
+</svg>

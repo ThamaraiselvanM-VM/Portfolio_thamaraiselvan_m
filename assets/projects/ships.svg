@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="ui-monospace, Consolas, monospace">
+  <!-- Illustration: real-time ship management map + event feed (not a real screenshot) -->
+  <defs>
+    <radialGradient id="sea" cx=".35" cy=".45" r=".8"><stop offset="0" stop-color="#0f2a27"/><stop offset="1" stop-color="#061110"/></radialGradient>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0v50" fill="none" stroke="#2ee6c5" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#sea)"/><rect width="540" height="500" fill="url(#g)"/>
+  <!-- land masses -->
+  <path d="M0 0h220c-10 40 30 60 10 100s-80 30-110 70S40 230 0 240Z" fill="#14302b"/>
+  <path d="M380 500c10-60 70-80 110-70s50-60 50-80v150Z" fill="#14302b"/>
+  <!-- routes -->
+  <g fill="none" stroke-width="2.5" stroke-dasharray="8 7" stroke-linecap="round">
+    <path d="M90 330 C 200 250, 300 380, 470 210" stroke="#ffb547"/>
+    <path d="M150 440 C 250 400, 330 300, 420 330 S 520 260, 500 120" stroke="#2ee6c5"/>
+    <path d="M300 60 C 360 140, 260 200, 330 260" stroke="#ff6b4a"/>
+  </g>
+  <!-- ships -->
+  <g>
+    <circle cx="470" cy="210" r="22" fill="#ffb547" opacity=".18"/><path d="M462 204h16l-3 12h-10Z" fill="#ffb547"/>
+    <circle cx="420" cy="330" r="22" fill="#2ee6c5" opacity=".18"/><path d="M412 324h16l-3 12h-10Z" fill="#2ee6c5"/>
+    <circle cx="330" cy="260" r="22" fill="#ff6b4a" opacity=".18"/><path d="M322 254h16l-3 12h-10Z" fill="#ff6b4a"/>
+  </g>
+  <g font-size="11" fill="#d9e2de"><text x="484" y="200">MV-042</text><text x="434" y="352">MV-117</text><text x="344" y="286">MV-009</text></g>
+  <!-- event feed -->
+  <rect x="540" y="0" width="260" height="500" fill="#0c1b19"/>
+  <line x1="540" y1="0" x2="540" y2="500" stroke="#1f3b36"/>
+  <text x="560" y="40" fill="#f4f1ea" font-size="14" font-weight="700">live events</text>
+  <circle cx="760" cy="35" r="5" fill="#2ee6c5"/>
+  <g font-size="11">
+    <rect x="556" y="62" width="228" height="58" rx="10" fill="#11231f"/><text x="568" y="84" fill="#2ee6c5">WS  vessel.position</text><text x="568" y="104" fill="#7d918b">MV-042 · updated</text>
+    <rect x="556" y="130" width="228" height="58" rx="10" fill="#11231f"/><text x="568" y="152" fill="#ffb547">WS  voyage.status</text><text x="568" y="172" fill="#7d918b">MV-117 · underway</text>
+    <rect x="556" y="198" width="228" height="58" rx="10" fill="#11231f"/><text x="568" y="220" fill="#ff6b4a">WS  crew.change</text><text x="568" y="240" fill="#7d918b">MV-009 · roster sync</text>
+    <rect x="556" y="266" width="228" height="58" rx="10" fill="#11231f"/><text x="568" y="288" fill="#2ee6c5">REST GET /vessels</text><text x="568" y="308" fill="#7d918b">200 OK</text>
+    <rect x="556" y="334" width="228" height="58" rx="10" fill="#11231f"/><text x="568" y="356" fill="#ffb547">WS  operations.event</text><text x="568" y="376" fill="#7d918b">concurrent · handled</text>
+  </g>
+  <text x="560" y="440" fill="#7d918b" font-size="11">Socket.IO · WebSockets</text>
+</svg>
